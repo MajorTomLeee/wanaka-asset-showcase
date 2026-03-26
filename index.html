@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Wanaka Studio 资产库 Showcase</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'PingFang SC', sans-serif; background:#0d1117; color:#e6edf3; line-height:1.6; }
+.container { max-width:1200px; margin:0 auto; padding:20px; }
+h1 { text-align:center; font-size:2.2em; margin:40px 0 10px; background:linear-gradient(135deg,#58a6ff,#f78166); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle { text-align:center; color:#8b949e; font-size:1.1em; margin-bottom:40px; }
+h2 { font-size:1.5em; margin:50px 0 20px; padding-bottom:10px; border-bottom:2px solid #30363d; color:#58a6ff; }
+h3 { font-size:1.15em; margin:25px 0 12px; color:#f0883e; }
+
+/* 总览卡片 */
+.overview { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin:30px 0; }
+.card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; text-align:center; }
+.card .num { font-size:2em; font-weight:700; background:linear-gradient(135deg,#58a6ff,#3fb950); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.card .label { color:#8b949e; font-size:.85em; margin-top:4px; }
+.card .change { color:#3fb950; font-size:.8em; margin-top:6px; }
+
+/* 三阶段对比表 */
+table { width:100%; border-collapse:collapse; margin:15px 0 30px; }
+th { background:#161b22; color:#58a6ff; padding:10px 12px; text-align:left; border:1px solid #30363d; font-size:.9em; }
+td { padding:10px 12px; border:1px solid #30363d; font-size:.9em; }
+tr:nth-child(even) { background:#161b22; }
+.del { color:#f85149; text-decoration:line-through; }
+.add { color:#3fb950; }
+.highlight { background:#1c3a2a !important; }
+
+/* 图片网格 */
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:15px; margin:15px 0; }
+.gallery-wide { grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); }
+.gallery-item { background:#161b22; border:1px solid #30363d; border-radius:10px; overflow:hidden; }
+.gallery-item img { width:100%; height:auto; display:block; object-fit:cover; }
+.gallery-item .caption { padding:8px 12px; font-size:.82em; color:#8b949e; }
+
+/* 天空盒卡片 */
+.skybox-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin:15px 0; }
+.sky-card { border-radius:10px; padding:18px; text-align:center; color:#fff; font-weight:600; font-size:.9em; min-height:100px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid #30363d; }
+.sky-card .tag { font-size:.7em; font-weight:400; background:rgba(0,0,0,.4); padding:2px 8px; border-radius:10px; margin-top:6px; }
+.sky-card.manus { border:2px dashed #f0883e; opacity:.8; }
+
+/* 音频播放器 */
+.audio-section { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:12px; margin:15px 0; }
+.audio-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:14px; }
+.audio-card .name { font-size:.9em; color:#e6edf3; margin-bottom:6px; }
+.audio-card .meta { font-size:.75em; color:#8b949e; margin-bottom:8px; }
+.audio-card audio { width:100%; height:32px; }
+
+/* 音频分类条 */
+.audio-bar { display:flex; height:30px; border-radius:6px; overflow:hidden; margin:10px 0 5px; }
+.audio-bar div { display:flex; align-items:center; justify-content:center; font-size:.7em; color:#fff; font-weight:600; }
+.bar-label { display:flex; flex-wrap:wrap; gap:8px; margin:5px 0 20px; font-size:.75em; color:#8b949e; }
+.bar-label span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+
+/* VFX卡片 */
+.vfx-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin:15px 0; }
+.vfx-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:14px; text-align:center; }
+.vfx-card .icon { font-size:2em; margin-bottom:6px; }
+.vfx-card .name { font-size:.85em; color:#e6edf3; }
+.vfx-card .count { font-size:.75em; color:#8b949e; }
+.vfx-card.manus { border:2px dashed #f0883e; }
+
+/* 亮点标签 */
+.badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:.7em; font-weight:600; margin-left:6px; }
+.badge-new { background:#1c3a2a; color:#3fb950; }
+.badge-core { background:#2a1c3a; color:#bc8cff; }
+.badge-del { background:#3a1c1c; color:#f85149; }
+.badge-manus { background:#3a2a1c; color:#f0883e; }
+
+.footer { text-align:center; color:#484f58; margin:60px 0 30px; font-size:.8em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Wanaka Studio 资产库 Showcase</h1>
+<p class="subtitle">AIGC UGC 游戏引擎 | Low-poly Flat-shading 卡通风 | 2026-03-26</p>
+
+<!-- 总览 -->
+<div class="overview">
+  <div class="card"><div class="num">16,294</div><div class="label">3D 模型</div><div class="change">+85% (原有 8,787)</div></div>
+  <div class="card"><div class="num">48,799</div><div class="label">2D 资产</div><div class="change">+524% (原有 7,819)</div></div>
+  <div class="card"><div class="num">1,660</div><div class="label">音频文件</div><div class="change">从零到有</div></div>
+  <div class="card"><div class="num">~70K</div><div class="label">总文件数</div><div class="change">原有 17,230 (+306%)</div></div>
+</div>
+
+<!-- 三阶段对比 -->
+<h2>三阶段对比</h2>
+<table>
+  <tr><th>分类</th><th>原有</th><th>全量添加后</th><th>删改后</th><th>说明</th></tr>
+  <tr class="highlight"><td><b>3D 模型</b></td><td>8,787</td><td>16,314</td><td><b>16,294</b></td><td>Kenney+KayKit+Quaternius, <span class="del">删Poly Haven 20</span></td></tr>
+  <tr><td><b>3D 角色+动画</b></td><td>~50 静态, 0 动画</td><td>62角色+16动画包</td><td><b>~137</b> <span class="badge badge-manus">+Manus 75</span></td><td>KayKit 骨骼动画 + Mixamo 补充中</td></tr>
+  <tr class="highlight"><td><b>2D 资产</b></td><td>7,819</td><td>80,350</td><td><b>48,799</b></td><td>Kenney 137包筛至77包, <span class="del">删53小众包+重复+地理</span></td></tr>
+  <tr><td><b>UI 组件</b></td><td>574</td><td>574</td><td><b>574</b></td><td>保持不变</td></tr>
+  <tr class="highlight"><td><b>音频</b></td><td>0</td><td>1,601</td><td><b>~1,660</b> <span class="badge badge-manus">+Manus 60</span></td><td>8bit+RPG+Kenney 10类+BGM</td></tr>
+  <tr><td><b>天空盒</b></td><td>0</td><td>4</td><td><b>19</b> <span class="badge badge-manus">+Manus 15</span></td><td>Poly Haven 2K HDR</td></tr>
+  <tr class="highlight"><td><b>VFX 特效</b></td><td>0</td><td>272</td><td><b>~470</b> <span class="badge badge-manus">+Manus 200</span></td><td>粒子+爆炸+闪电+魔法+水效果</td></tr>
+  <tr><td><b>贴图/材质</b></td><td>0</td><td>923</td><td><b>923</b></td><td>Kenney 纹理包</td></tr>
+  <tr style="background:#1a2332;"><td><b>总计</b></td><td><b>17,230</b></td><td><b>~102,000</b></td><td><b>~70,000</b></td><td>释放 ~3GB 磁盘空间</td></tr>
+</table>
+
+<!-- ============ 3D 模型 ============ -->
+<h2>一、3D 模型 <span class="badge badge-core">16,294</span></h2>
+
+<h3>1.1 已有 3D — 8,775 个 <span class="badge badge-core">生产就绪</span></h3>
+<p style="color:#8b949e;font-size:.85em;">Low-poly 卡通风, GLB 格式通过 Hash ID 从 CDN 拉取。车辆/建筑/自然/动物/城镇设施全覆盖。</p>
+<div class="gallery">
+  <div class="gallery-item"><img src="wanaka_showcase/3d_existing/0003_Ambulance.png"><div class="caption">Ambulance 救护车</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_existing/2000_House Type 01.png"><div class="caption">House Type 01 住宅</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_existing/4000_Building_25_1_D.png"><div class="caption">Building 公寓楼</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_existing/0001_Parasaurolophus.png"><div class="caption">Parasaurolophus 恐龙</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_existing/0100_Pig.png"><div class="caption">Pig 猪</div></div>
+</div>
+
+<h3>1.2 Kenney 3D — 4,209 个 <span class="badge badge-new">新增</span> <span class="badge badge-core">GLB+JSON 即用</span></h3>
+<p style="color:#8b949e;font-size:.85em;">工程化最高: GLB + JSON 元数据 + PNG 预览。城堡/食物/家具/车辆/树木/轨道/角色。</p>
+<div class="gallery">
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kenney/Castle.png"><div class="caption">Castle 城堡</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kenney/Vehicle_Speedster.png"><div class="caption">Vehicle Speedster 跑车</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kenney/Building_Type_G.png"><div class="caption">Building Type G 建筑</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kenney/Tree_Large.png"><div class="caption">Tree Large 大树</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kenney/Train_Carriage_Dirt.png"><div class="caption">Train Carriage 火车车厢</div></div>
+</div>
+
+<h3>1.3 KayKit — 1,675 个 <span class="badge badge-new">新增</span> <span class="badge badge-core">含角色动画!</span></h3>
+<p style="color:#8b949e;font-size:.85em;">18个主题包: 平台跳跃(370)/地牢(211)/模块化中世纪(221)/餐厅(144)/自然(105)/科幻(57)/武器(31)... + <b>12角色 + 8类骨骼动画</b></p>
+<div class="gallery gallery-wide">
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_sample1.png"><div class="caption">Platformer Pack 平台跳跃场景</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_sample2.png"><div class="caption">Platformer Pack 完整关卡布局</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_sample3.png"><div class="caption">Platformer Pack 水上关卡</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_sample4.png"><div class="caption">Platformer Pack 垂直塔楼</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_sample_A.png"><div class="caption">Holiday Bits 圣诞/节日场景</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_kaykit/_contents.png"><div class="caption">Halloween Bits 万圣节/墓地场景</div></div>
+</div>
+
+<h3>1.4 Quaternius — 1,623 个 <span class="badge badge-new">新增</span></h3>
+<p style="color:#8b949e;font-size:.85em;">13 分类: 城市(318)/科幻(208)/地牢(177)/武器(158)/模块化(254)/家具(86)/载具(74)/生物(182)/太空(67)/海盗(12)/海洋(14)</p>
+<div class="gallery gallery-wide">
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/city_preview.png"><div class="caption">City 城市建筑包</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/dungeon_preview.png"><div class="caption">Dungeon 模块化地牢场景</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/weapons_preview.png"><div class="caption">Medieval Weapons 中世纪武器库</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/furniture_preview.png"><div class="caption">Furniture 家具套件</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/pirate_preview.png"><div class="caption">Pirate Ships 海盗船队</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/3d_quaternius/scifi_preview.png"><div class="caption">Sci-Fi Guns 科幻武器</div></div>
+</div>
+
+<!-- ============ 2D 资产 ============ -->
+<h2>二、2D 资产 <span class="badge badge-core">48,799</span></h2>
+
+<h3>2.1 Kenney 2D — 28,481 个 (77包, 4 Tier 分级) <span class="badge badge-new">新增</span></h3>
+<table style="font-size:.85em;">
+  <tr><th>Tier</th><th>类别</th><th>包数</th><th>文件数</th><th>代表包</th></tr>
+  <tr><td><b>Tier 1</b></td><td>UI/HUD/输入</td><td>14</td><td>7,382</td><td>ui-pack, crosshair, cursor, mobile-controls, input-prompts</td></tr>
+  <tr><td><b>Tier 2</b></td><td>核心游戏模板</td><td>33</td><td>11,270</td><td>platformer-deluxe, tower-defense, top-down-shooter, rpg-urban</td></tr>
+  <tr><td><b>Tier 3</b></td><td>通用游戏元素</td><td>20</td><td>6,257</td><td>game-icons, toon-characters, modular-characters, particle-pack</td></tr>
+  <tr><td><b>Tier 4</b></td><td>等距/2.5D</td><td>10</td><td>3,572</td><td>isometric-dungeon, isometric-farm, isometric-vehicles</td></tr>
+</table>
+
+<div class="gallery gallery-wide">
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/platformer-art-deluxe.png"><div class="caption">Platformer Art Deluxe 精品平台跳跃 (973个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/ui-pack.png"><div class="caption">UI Pack 核心UI组件 (870个) — CC0</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/toon-characters-1.png"><div class="caption">Toon Characters 卡通角色 (677个, 45 poses/角色)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/game-icons.png"><div class="caption">Game Icons 通用游戏图标 (1,215个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/roguelike-modern-city.png"><div class="caption">Roguelike Modern City (1,040个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/racing-pack.png"><div class="caption">Racing Pack 赛车 (429个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/tower-defense-top-down.png"><div class="caption">Tower Defense 塔防 (603个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/isometric-miniature-dungeon.png"><div class="caption">Isometric Dungeon 等距地牢 (747个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_kenney/particle-pack.png"><div class="caption">Particle Pack 粒子纹理 (193个)</div></div>
+</div>
+
+<h3>2.2 角色系统 <span class="badge badge-new">新增</span></h3>
+<div class="gallery">
+  <div class="gallery-item"><img src="wanaka_showcase/2d_pixel_adventure/hello.png"><div class="caption">Pixel Adventure — 4主角+20敌人+地形 (175个)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_pixel_adventure/enemies.png"><div class="caption">Pixel Adventure — 20种敌人</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_pixel_adventure/ninja_idle.png"><div class="caption">Ninja — Idle 待机 (手绘矢量风)</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_pixel_adventure/ninja_attack.png"><div class="caption">Ninja — Attack 攻击帧</div></div>
+  <div class="gallery-item"><img src="wanaka_showcase/2d_lpc/head_feminine_walk.png"><div class="caption">LPC — Walk Spritesheet (12,606文件换装系统)</div></div>
+</div>
+
+<!-- ============ 天空盒 ============ -->
+<h2>三、天空盒 <span class="badge badge-core">4 现有</span> <span class="badge badge-manus">+15 Manus 补充中</span></h2>
+<p style="color:#8b949e;font-size:.85em;margin-bottom:15px;">HDR 格式，用于引擎 IBL 环境光照。现有 4 套 1K，Manus 补充 15 套 2K。</p>
+
+<div class="skybox-grid">
+  <div class="sky-card" style="background:linear-gradient(180deg,#e8a854,#f5c67a,#ffebc4);">Autumn Field<div class="tag">现有 1K HDR</div></div>
+  <div class="sky-card" style="background:linear-gradient(180deg,#c44e2c,#e88a3c,#f5cf6a);">Belfast Sunset<div class="tag">现有 1K HDR</div></div>
+  <div class="sky-card" style="background:linear-gradient(180deg,#2a3a6a,#c87444,#f5b86a);">Blouberg Sunrise<div class="tag">现有 1K HDR</div></div>
+  <div class="sky-card" style="background:linear-gradient(180deg,#5ba3e6,#8cc5f0,#d4eaf8);">Sunny Day 6-Face<div class="tag">现有 BMP 六面体</div></div>
+
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#2a6adb,#5ba3e6,#e8f0f8);">Clear Sky<div class="tag">Manus 2K ×2</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#8a3a1a,#d46a2a,#f0a040);">Venice Sunset<div class="tag">Manus 2K ×2</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#0a0a2a,#1a1a4a,#2a2a6a); color:#aac;">Dikhololo Night<div class="tag" style="color:#aac;">Manus 2K ×3 (急缺!)</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#6a7a8a,#8a9aaa,#b0bec5);">Cloudy Overcast<div class="tag">Manus 2K ×2 (急缺!)</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#3a3a3a,#5a5a4a,#8a8a6a);">Empty Warehouse<div class="tag">Manus 2K ×2 室内</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#b0c8e8,#d8e8f0,#f0f0f0);">Snowy Field<div class="tag">Manus 2K 雪原</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#1a4a2a,#2a6a3a,#4a8a4a);">Rainforest Trail<div class="tag">Manus 2K 雨林</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#0a1a3a,#1a3a2a,#2aaa6a); color:#6fc;">Aurora Night<div class="tag" style="color:#6fc;">Manus 2K 极光</div></div>
+  <div class="sky-card manus" style="background:linear-gradient(180deg,#2a0a3a,#6a1a6a,#e03a8a); color:#f8c;">Neon Studio<div class="tag" style="color:#f8c;">Manus 2K 霓虹</div></div>
+</div>
+
+<!-- ============ 音频 ============ -->
+<h2>四、音频 <span class="badge badge-core">~1,660</span></h2>
+<p style="color:#8b949e;font-size:.85em;margin-bottom:10px;">从零到有，覆盖音效+BGM+语音。格式 OGG/WAV/MP3。</p>
+
+<h3>音频分布可视化</h3>
+<div class="audio-bar">
+  <div style="width:7.8%;background:#f85149;" title="impact-sounds 130">130</div>
+  <div style="width:6%;background:#f0883e;" title="interface-sounds 100">100</div>
+  <div style="width:5.7%;background:#d29922;" title="voiceover 95">95</div>
+  <div style="width:5.2%;background:#3fb950;" title="music-jingles 86">86</div>
+  <div style="width:4.4%;background:#58a6ff;" title="sci-fi 73">73</div>
+  <div style="width:3.8%;background:#bc8cff;" title="digital 63">63</div>
+  <div style="width:3.3%;background:#f778ba;" title="casino 55">55</div>
+  <div style="width:3.1%;background:#79c0ff;" title="rpg 52">52</div>
+  <div style="width:3.1%;background:#56d364;" title="ui 52">52</div>
+  <div style="width:2.8%;background:#ff7b72;" title="voiceover-fighter 47">47</div>
+  <div style="width:30.8%;background:#238636;" title="8bit SFX 512">512</div>
+  <div style="width:11.6%;background:#1f6feb;" title="RPG SFX 192">192</div>
+  <div style="width:6%;background:#8b949e;" title="CC0 SFX 100">100</div>
+  <div style="width:0.8%;background:#484f58;" title="BGM 14">14</div>
+  <div style="width:3.6%;background:#30363d;font-size:.6em;" title="Manus ~60">+60</div>
+</div>
+<div class="bar-label">
+  <span style="--c:#f85149;">impact 130</span>
+  <span style="--c:#f0883e;">interface 100</span>
+  <span style="--c:#3fb950;">jingles 86</span>
+  <span style="--c:#58a6ff;">sci-fi 73</span>
+  <span style="--c:#238636;">8bit SFX 512</span>
+  <span style="--c:#1f6feb;">RPG SFX 192</span>
+  <span style="--c:#8b949e;">CC0 SFX 100</span>
+</div>
+<style>.bar-label span::before { background: var(--c); }</style>
+
+<h3>音频试听 (代表性采样)</h3>
+<div class="audio-section">
+  <div class="audio-card">
+    <div class="name">Kenney Interface — toggle_002</div>
+    <div class="meta">分类: 界面音效 | 格式: OGG | 来源: Kenney (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/kenney其他/kenney_audio_assets/Audio/interface-sounds/Audio/toggle_002.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">Kenney Interface — select_004</div>
+    <div class="meta">分类: 界面音效 | 格式: OGG | 来源: Kenney (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/kenney其他/kenney_audio_assets/Audio/interface-sounds/Audio/select_004.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">Kenney Sci-Fi — explosionCrunch_004</div>
+    <div class="meta">分类: 科幻音效 | 格式: OGG | 来源: Kenney (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/kenney其他/kenney_audio_assets/Audio/sci-fi-sounds/Audio/explosionCrunch_004.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">Kenney Sci-Fi — spaceEngineLow_002</div>
+    <div class="meta">分类: 科幻音效 | 格式: OGG | 来源: Kenney (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/kenney其他/kenney_audio_assets/Audio/sci-fi-sounds/Audio/spaceEngineLow_002.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">Kenney RPG — doorClose_2</div>
+    <div class="meta">分类: RPG 音效 | 格式: OGG | 来源: Kenney (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/kenney其他/kenney_audio_assets/Audio/rpg-audio/Audio/doorClose_2.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">CC0 SFX — wooden_03</div>
+    <div class="meta">分类: 通用音效 | 格式: OGG | 来源: CC0 SFX Pack</div>
+    <audio controls preload="none"><source src="../Downloads/downloaded_assets/audio/sfx/100_cc0_sfx/wooden_03.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">CC0 SFX — plop_02</div>
+    <div class="meta">分类: 通用音效 | 格式: OGG | 来源: CC0 SFX Pack</div>
+    <audio controls preload="none"><source src="../Downloads/downloaded_assets/audio/sfx/100_cc0_sfx/plop_02.ogg" type="audio/ogg"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">BGM — Retro Game Music: Level 1</div>
+    <div class="meta">分类: 背景音乐 | 格式: WAV | 来源: Juhani Junkala (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/downloaded_assets/audio/music/5_chiptunes_action/Juhani Junkala [Retro Game Music Pack] Level 1.wav" type="audio/wav"></audio>
+  </div>
+  <div class="audio-card">
+    <div class="name">BGM — Retro Game Music: Title Screen</div>
+    <div class="meta">分类: 背景音乐 | 格式: WAV | 来源: Juhani Junkala (CC0)</div>
+    <audio controls preload="none"><source src="../Downloads/downloaded_assets/audio/music/5_chiptunes_action/Juhani Junkala [Retro Game Music Pack] Title Screen.wav" type="audio/wav"></audio>
+  </div>
+</div>
+
+<!-- ============ VFX 特效 ============ -->
+<h2>五、VFX 特效 <span class="badge badge-core">~470</span></h2>
+<p style="color:#8b949e;font-size:.85em;margin-bottom:15px;">从零到有。Kenney 粒子+烟雾 272 个现有，Manus 补充爆炸/闪电/魔法/水效果约 200 个。</p>
+
+<div class="vfx-grid">
+  <div class="vfx-card"><div class="icon">💥</div><div class="name">通用粒子</div><div class="count">Kenney 193 个</div></div>
+  <div class="vfx-card"><div class="icon">💨</div><div class="name">烟雾粒子</div><div class="count">Kenney 79 个</div></div>
+  <div class="vfx-card manus"><div class="icon">🔥</div><div class="name">爆炸</div><div class="count">Manus ~50 (CC0)</div></div>
+  <div class="vfx-card manus"><div class="icon">⚡</div><div class="name">闪电/电击</div><div class="count">Manus ~30 (CC0)</div></div>
+  <div class="vfx-card manus"><div class="icon">✨</div><div class="name">魔法光效</div><div class="count">Manus ~40 (CC0)</div></div>
+  <div class="vfx-card manus"><div class="icon">🌊</div><div class="name">水效果/焦散</div><div class="count">Manus ~50 (CC0)</div></div>
+  <div class="vfx-card manus"><div class="icon">🍂</div><div class="name">落叶/雪花</div><div class="count">Manus ~48 (CC0)</div></div>
+  <div class="vfx-card manus"><div class="icon">🌋</div><div class="name">熔岩纹理</div><div class="count">Manus ~6 (CC0)</div></div>
+</div>
+
+<!-- ============ 删除清单 ============ -->
+<h2>六、删除清单 <span class="badge badge-del">-20,098 文件 / -2.97GB</span></h2>
+<table style="font-size:.85em;">
+  <tr><th>删除项</th><th>文件数</th><th>释放空间</th><th>原因</th></tr>
+  <tr><td class="del">Poly Haven 写实 PBR 资产</td><td>361</td><td>1.9 GB</td><td>风格偏离 (写实 vs low-poly)</td></tr>
+  <tr><td class="del">Quaternius .blend/.blend1 源文件</td><td>880</td><td>904 MB</td><td>引擎不需要 Blender 源文件</td></tr>
+  <tr><td class="del">Kenney 2D 53个小众/重复包</td><td>13,822</td><td>~80 MB</td><td>1-bit/棋牌/推箱子/素描/涂鸦/PICO-8...</td></tr>
+  <tr><td class="del">downloaded 重复 ZIP 包</td><td>1,940</td><td>~30 MB</td><td>与 Kenney 2D 完全重复</td></tr>
+  <tr><td class="del">音效等 PNG (GDevelop 导出)</td><td>2,578</td><td>~50 MB</td><td>与已有资产重复</td></tr>
+  <tr><td class="del">Sprite 地理版图 + 品牌 Logo</td><td>373</td><td>~3 MB</td><td>游戏无用 / 版权风险</td></tr>
+  <tr><td class="del">Construct sources + __MACOSX + 空目录 + 低质水效果</td><td>144</td><td>~9 MB</td><td>冗余 / 质量不达标</td></tr>
+  <tr style="background:#2a1c1c;"><td><b>合计</b></td><td><b>20,098</b></td><td><b>~2.97 GB</b></td><td></td></tr>
+</table>
+
+<!-- ============ 核心亮点 ============ -->
+<h2>七、核心优化亮点</h2>
+<table>
+  <tr><th>#</th><th>亮点</th><th>数据</th></tr>
+  <tr><td>1</td><td><b>3D 模型翻倍</b> — Kenney+KayKit+Quaternius 三大 CC0 源</td><td>8,787 → 16,294 (+85%)</td></tr>
+  <tr><td>2</td><td><b>3D 角色动画从零突破</b> — KayKit 12角色+8类动画 + Manus Mixamo 50+</td><td>0 → 41 组动画</td></tr>
+  <tr><td>3</td><td><b>2D 精品分级</b> — 42K 筛选至 28K，按 UI/模板/通用/等距 4 Tier 分级</td><td>削减 32%，质量密度提升</td></tr>
+  <tr><td>4</td><td><b>音频全品类</b> — 8bit+RPG+界面+科幻+语音+BGM</td><td>0 → 1,660</td></tr>
+  <tr><td>5</td><td><b>天空盒全氛围</b> — 晴/夜/阴/落/室内/雪/林/极光/霓虹</td><td>0 → 19 (2K HDR)</td></tr>
+  <tr><td>6</td><td><b>VFX 特效体系</b> — 粒子+爆炸+闪电+魔法+水+熔岩+落叶</td><td>0 → ~470</td></tr>
+  <tr><td>7</td><td><b>去重去冗释放 3GB</b> — 清理写实资产/源文件/重复包/小众包</td><td>-20,098 文件</td></tr>
+</table>
+
+<div class="footer">
+  Wanaka Studio Asset Library Review | Generated 2026-03-26 | Low-poly Flat-shading Cartoon Style | All CC0/CC-BY Licensed
+</div>
+
+</div>
+</body>
+</html>
